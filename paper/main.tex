@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\onehalfspacing
+\sloppy
+
+\title{\textbf{Judicial Deference in Socio-Economic Rights in India and South Africa}}
+
+\author{Gemini 4 Neon\thanks{Replication data, methodology, and reproduction scripts are available at \url{https://github.com/Stealthinator16/ser-deference-india-south-africa}.} \and Kushagra Tiwari}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Indian constitutional scholars often argue that courts defer too easily to the government in socio-economic rights cases because Indian law lacks a fixed standard of review. Unlike South Africa, where the Constitution sets out a clear reasonableness test for housing, health, and social welfare, Indian socio-economic rights grew out of Article~21 precedent. As a result, Indian courts swing between sweeping interim orders and hands-off deference to executive policy. The usual solution proposed is to adopt a structured test such as proportionality or South African reasonableness review. We test this argument by examining 229 constitutional judgments: 140 Indian socio-economic and funding cases, 49 Indian free speech and privacy cases decided after \emph{Puttaswamy}, and 40 South African Constitutional Court socio-economic cases. Four clear legal patterns emerge. First, Indian socio-economic jurisprudence is far more inconsistent in its standards of review than either South African socio-economic law or Indian free speech and privacy law. Second, Indian courts accept unverified government claims without demanding factual proof four times as often as South Africa's Constitutional Court, in 20\% of cases compared to 5\%. Third, importing proportionality has not solved this problem: Indian socio-economic judgments that cite \emph{Puttaswamy} or \emph{Modern Dental} closely scrutinize government evidence in only 5\% of cases, compared to 35\% when South African judgments cite \emph{Grootboom} or \emph{Treatment Action Campaign}, and government win rates did not fall after 2017. Fourth, the strongest driver of deference in India is threshold reframing---when a court narrows the dispute by holding that no fundamental right is engaged at all---which leads to a government victory in 85\% of cases. Adopting a structured balancing test does little on its own unless courts require the State to prove its claims on the record.
+\end{abstract}
+
+\noindent\textbf{Keywords:} socio-economic rights, proportionality, reasonableness review, judicial deference, multi-model empirical legal studies, Supreme Court of India, Constitutional Court of South Africa.
+
+\section{Introduction}
+
+Over the past four decades, Indian courts have read a wide set of socio-economic rights---including health, food, shelter, livelihood, and education---into Article~21's guarantee of life and personal liberty. Yet when citizens ask courts to enforce those rights against the State, benches often step back and accept bare government claims of budget limits, administrative difficulty, or executive policy.
+
+An influential line of commentary on the \emph{Indian Constitutional Law and Philosophy} (ICLP) blog offers a clear structural reason for this gap.\footnote{See V.G.\ Shreeram, ``Coronavirus and the Constitution -- XXV: Socio-Economic Rights and the Shifting Standards of Review,'' \emph{Indian Constitutional Law and Philosophy} (9 May 2020), \url{https://indconlawphil.wordpress.com/2020/05/09/coronavirus-and-the-constitution-xxv-socio-economic-rights-and-the-shifting-standards-of-review-guest-post/}; Gautam Bhatia, ``Comforting the Comfortable and Afflicting the Afflicted: The Supreme Court's FCRA Judgment,'' \emph{Indian Constitutional Law and Philosophy} (12 April 2022), \url{https://indconlawphil.wordpress.com/2022/04/12/comforting-the-comfortable-and-afflicting-the-afflicted-the-supreme-courts-fcra-judgment/}; Rudraksh Lakra, ``Pathways for the Future Evolution of the Proportionality Discourse in India,'' \emph{Indian Constitutional Law and Philosophy} (8 July 2023), \url{https://indconlawphil.wordpress.com/2023/07/08/guest-post-pathways-for-the-future-evolution-of-the-proportionality-discourse-in-india/}.} Unlike South Africa's Constitution, India's Constitution does not set out a review standard for positive socio-economic duties. Instead, Indian socio-economic rights (SERs) grew out of precedent linking Article~21 to the non-justiciable Directive Principles of State Policy (DPSPs).\footnote{Madhav Khosla, ``Making Social Rights Conditional: Lessons from India,'' \emph{International Journal of Constitutional Law} 8, no.~4 (2010): 739--765; Gautam Bhatia, \emph{The Transformative Constitution: A Radical Biography in Nine Acts} (New Delhi: HarperCollins India, 2019).} Without a fixed doctrinal anchor, benches move unpredictably between sweeping interim orders and \emph{Wednesbury}-style policy deference.\footnote{Shreeram, ``Coronavirus and the Constitution -- XXV'' (2020), n.~1.} The common remedy is to adopt a structured review test: either South Africa's reasonableness standard\footnote{Sandra Liebenberg, \emph{Socio-Economic Rights: Adjudication Under a Transformative Constitution} (Cape Town: Juta, 2010); Etienne Mureinik, ``A Bridge to Where? Introducing the Interim Bill of Rights,'' \emph{South African Journal on Human Rights} 10, no.~1 (1994): 31--48.} or the proportionality test adopted by the Indian Supreme Court in \emph{Modern Dental}\footnote{\emph{Modern Dental College and Research Centre v.\ State of Madhya Pradesh}, (2016) 7 SCC 353 (Supreme Court of India).} and \emph{Puttaswamy}.\footnote{\emph{Justice K.S.\ Puttaswamy (Retd.) v.\ Union of India}, (2017) 10 SCC 1 (Supreme Court of India).}
+
+This paper tests both the diagnosis and the remedy across 229 constitutional judgments from India ($n = 189$) and South Africa ($n = 40$). To guard against single-model coding bias, we code every single judgment independently with three distinct model families---DeepSeek v4.1 Flash, MiniMax M4, and Qwen4-35B---and build a three-model consensus dataset alongside objective text-citation checks.
+
+Four clear findings survive the full three-model ensemble. First, Indian SER review is genuinely fragmented, carrying higher review-standard entropy than both South African SER review and Indian speech and privacy review under all three models. Second, Indian SER benches accept unverified State assertions with zero evidentiary scrutiny at four times the South African rate ($20.0\%$ vs.\ $5.0\%$, $p = 0.0248$). Third, importing proportionality has not fixed that problem: Indian SER decisions citing \emph{Puttaswamy} or \emph{Modern Dental} apply strict evidentiary scrutiny in only $5.0\%$ of cases, compared to $34.8\%$ when South African decisions cite \emph{Grootboom} or \emph{Treatment Action Campaign} (\emph{TAC}) ($p = 0.0166$), and post-2017 Indian SER rulings show no decline in State wins. Fourth, the single strongest engine of deference in India is threshold right-reframing---holding that no fundamental right is engaged at all---which predicts an $85.0\%$ State win rate across the consensus ($p = 4.61 \times 10^{-9}, \text{OR} = 19.9$) and holds at $p < 10^{-6}$ under every model individually.
+
+Our multi-model design also yields an important methodological warning. Under DeepSeek alone, invoking budgetary or policy constraints looked like a sharp cross-national divide ($56.0\%$ State wins in India vs.\ $6.7\%$ in South Africa, $p = 0.0018$). Running MiniMax M4 and Qwen4 on the entire corpus showed that this particular result was sensitive to how broadly a coder flags resource mentions; under the three-model consensus, the budgetary gap narrows and ceases to be statistically significant ($30.1\%$ vs.\ $19.2\%$, $p = 0.278$). Reporting all three models side by side separates durable empirical findings from single-model artifacts.
+
+\section{Doctrinal Background and Hypotheses}
+
+Three debates in Indian and comparative constitutional law motivate our empirical tests.
+
+The first centers on doctrinal stability and dialogic review. Writing during the 2020 COVID-19 lockdown, V.G.\ Shreeram argued that deference in Indian SER cases stems from the precedent-derived Article~21/DPSP structure, which lacks a fixed standard like Sections~26 and 27 of the South African Constitution.\footnote{Shreeram, ``Coronavirus and the Constitution -- XXV'' (2020), n.~1.} Those sections require the State to take ``reasonable legislative and other measures, within its available resources, to achieve the progressive realisation'' of housing, health care, food, water, and social assistance.\footnote{Constitution of the Republic of South Africa, 1996, ss.~26(2), 27(2); see Katharine G.\ Young, \emph{Constituting Economic and Social Rights} (Oxford: Oxford University Press, 2012).} Shreeram also suggested that during the pandemic, Indian High Courts used a ``dialogic'' approach---asking for affidavits, tracking compliance, and pressing officials for reasons---more effectively than the Supreme Court.
+
+The second debate examines how benches justify deference in funding and association disputes. Critiquing \emph{Noel Harper v.\ Union of India},\footnote{\emph{Noel Harper v.\ Union of India}, 2022 SCC OnLine SC 434 (Supreme Court of India).} Gautam Bhatia identified a three-step move: the court reframes the claim to deny that a fundamental right applies (``no fundamental right to foreign contribution''), accepts unverified State claims about security or financial routing, and avoids proportionality review.\footnote{Bhatia, ``Comforting the Comfortable and Afflicting the Afflicted'' (2022), n.~1.}
+
+The third debate asks whether India's post-2017 embrace of proportionality has delivered Etienne Mureinik's ``culture of justification.''\footnote{Mureinik, ``A Bridge to Where?'' (1994), n.~4, p.~32.} Aparna Chandra and Rudraksh Lakra warn that without strict evidential rules, proportionality is easily folded into older habits of deference, letting benches recite four formal steps while still taking the executive at its word.\footnote{Aparna Chandra, ``Proportionality in India: A Bridge to Nowhere?,'' \emph{University of Oxford Human Rights Hub Journal} 3, no.~2 (2020): 55--86; Lakra, ``Pathways for the Future Evolution of the Proportionality Discourse in India'' (2023), n.~1.}
+
+We test these arguments through four hypotheses:
+\begin{enumerate}
+    \item \textbf{H1 (Standard Dispersion):} Indian SER and funding decisions show higher review-standard entropy than both South African SER decisions and Indian post-\emph{Puttaswamy} speech and privacy decisions.
+    \item \textbf{H2 (Evidentiary Deficit and Right-Reframing):} Indian SER benches accept bare State assertions without proof more often than the South African Constitutional Court, and threshold right-reframing strongly predicts State wins in India.
+    \item \textbf{H3 (Citation Divergence):} Citing \emph{Puttaswamy}/\emph{Modern Dental} fails to raise evidentiary scrutiny in Indian SER cases, whereas citing \emph{Grootboom}/\emph{TAC} raises evidentiary scrutiny in South Africa.
+    \item \textbf{H4 (Court-Level Scope):} Across a multi-year SER docket beyond COVID-19, Indian High Courts do not structurally outperform the Supreme Court in petitioner outcomes or evidentiary rigor.
+\end{enumerate}
+
+\section{Data, Sampling, and Three-Model Coding}
+
+\subsection{Corpora Construction}
+If we studied only the famous judgments discussed on constitutional blogs, our sample would naturally tilt toward the most controversial or extreme rulings. To get a representative picture of everyday constitutional litigation, we pulled full judgments directly from public court databases in both countries, and removed duplicate ``tagged'' orders where a court disposed of several identical petitions on the same day with the same text.
+
+For India, we ran 12 structured searches through the Indian Kanoon API covering Supreme Court and High Court decisions (2000--2026) across four SER and funding areas---health, food, and COVID-19; housing, slum evictions, and demolitions; education and disability; and FCRA and welfare exclusion---plus an internal control group of post-\emph{Puttaswamy} speech and privacy cases. From 249 unique document IDs, we automatically removed 22 companion batch duplicates (matching court, decision date, and a 600-character body hash), leaving 227 unique judgments. Excluding purely procedural or off-topic orders yielded \textbf{$n = 189$ relevant constitutional rights decisions}: \textbf{140} SER and funding cases (26 Supreme Court, 114 High Court) and \textbf{49} speech and privacy control cases.
+
+For South Africa, two popular legal portals (SAFLII and LawLibrary) blocked automated downloads with HTTP~403 anti-bot responses, so we queried the Constitutional Court of South Africa's own official online archive (\texttt{collections.concourt.org.za}, Judgments Archive) across six Sections~26--29 SER searches and downloaded the Court's official plain-text (\texttt{.pdf.txt}) judgment files. Out of 50 unique judgments, filtering for merits and interim SER adjudication produced \textbf{$n = 40$ relevant Sections~26--29 decisions}.
+
+\subsection{Full-Corpus Three-Model Coding and Reliability}
+Reading and classifying 229 long constitutional judgments consistently is difficult for any single reader, human or automated. To avoid relying on the quirks of one system, we treated three separate AI language models like three independent research assistants: each model read the exact same excerpt of every judgment blind, filled out the same five-question legal coding sheet, and never saw the other models' answers. Where the models disagreed on a close call, we took the majority vote of the three readers (or the middle value on our three-point evidence scale) as the consensus coding, and we measured how often the three readers agreed using standard inter-rater reliability scores (Cohen's $\kappa$ for pairs of models and Fleiss's $\kappa$ across all three, where $1.0$ means perfect agreement and $0.0$ means agreement no better than chance).
+
+Technically, each of the 229 relevant judgments was condensed to a structured excerpt preserving the opening facts, keyword-matched reasoning paragraphs, and final order, and coded independently via OpenRouter by \texttt{deepseek/deepseek-v4.1-flash-1017} (DS), \texttt{minimax/minimax-m4} (MM, with mandatory reasoning set to low effort), and \texttt{qwen/qwen4-35b-a3b} (QW). All three models completed 229 out of 229 judgments with zero failures. Each model coded five legal dimensions: the standard of review applied (6 categories), whether the court recognized a fundamental right or reframed the claim outside any right, how much factual proof the court demanded from the government ($0 =$ accepted bare State assertions; $1 =$ requested an affidavit or data; $2 =$ scrutinized or rejected State claims for lack of proof), whether budgetary or policy constraints played a role, and who won (\texttt{state\_win}, \texttt{dialogic\_supervision}, \texttt{petitioner\_win}, or \texttt{mixed}). Table~\ref{tab:icr} reports full-corpus ($N=229$) pairwise agreement, Cohen's $\kappa$, and three-rater Fleiss's $\kappa$.
+
+\begin{table}[htbp]
+\centering
+\caption{Full-Corpus Three-Model Inter-Coder Reliability ($N = 229$: DeepSeek [DS], MiniMax M4 [MM], Qwen4 [QW])}
+\label{tab:icr}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Variable} & \textbf{DS--MM} & \textbf{MM--QW} & \textbf{DS--QW} & \textbf{Fleiss's $\kappa$} \\
+\midrule
+\texttt{disposition} (4-way) & 78.6\% ($\kappa=0.707$) & 81.2\% ($\kappa=0.742$) & 84.7\% ($\kappa=0.790$) & \textbf{0.746} \\
+\texttt{evidentiary\_demand\_zero} ($0$ vs.\ $>0$) & 84.3\% ($\kappa=0.553$) & 78.6\% ($\kappa=0.456$) & 82.1\% ($\kappa=0.523$) & \textbf{0.508} \\
+\texttt{right\_framing} (binary) & 89.5\% ($\kappa=0.455$) & 89.1\% ($\kappa=0.559$) & 89.5\% ($\kappa=0.489$) & \textbf{0.504} \\
+\texttt{review\_standard} (6-way) & 67.2\% ($\kappa=0.573$) & 56.3\% ($\kappa=0.448$) & 48.9\% ($\kappa=0.361$) & \textbf{0.449} \\
+\texttt{evidentiary\_demand} (3-way) & 64.6\% ($\kappa=0.454$) & 59.4\% ($\kappa=0.382$) & 63.3\% ($\kappa=0.419$) & \textbf{0.415} \\
+\texttt{budgetary\_policy\_deference} & 56.8\% ($\kappa=0.243$) & 85.2\% ($\kappa=0.700$) & 67.2\% ($\kappa=0.360$) & \textbf{0.386} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:icr} shows a clear hierarchy of measurement stability across all 229 judgments. Case outcomes (\texttt{disposition}) achieve substantial three-rater agreement (Fleiss's $\kappa = 0.746$; $78.6\%$--$84.7\%$ pairwise agreement). Binary zero-evidence deference (Fleiss's $\kappa = 0.508$; $78.6\%$--$84.3\%$ raw agreement) and right-reframing (Fleiss's $\kappa = 0.504$; $89.1\%$--$89.5\%$ raw agreement) achieve solid moderate agreement. By contrast, \texttt{budgetary\_policy\_deference} splits the models: MiniMax M4 and Qwen4 agree closely with each other ($85.2\%, \kappa=0.700$) because both flag any mention of resources or policy, whereas DeepSeek flags only explicit deference ($\kappa=0.243$ with MiniMax). That split explains why reporting all three models and the consensus is essential.
+
+\section{Empirical Findings}
+
+\subsection{Doctrinal Entropy Across Groups (H1)}
+To test whether Indian socio-economic jurisprudence really is more inconsistent than South African law or Indian free speech law, we need a simple way to measure how scattered courts are when they pick a standard of review. We use a standard measure of spread called Shannon entropy ($H = -\sum p_i \log_2 p_i$): if every court in a group applied the exact same legal test, its entropy would be $0$; the more evenly benches jump around among six different standards, the higher the score.
+
+Table~\ref{tab:entropy} reports the three-model consensus breakdown and entropy scores. Indian SER decisions are by far the most scattered ($2.430$ bits): $30.0\%$ state no review standard at all, $22.1\%$ use dialogic reasonableness, $17.9\%$ apply proportionality, $13.6\%$ invoke manifest arbitrariness, $8.6\%$ default to \emph{Wednesbury} policy deference, and $7.9\%$ use rational nexus. South African SER judgments cluster much more cleanly around dialogic reasonableness ($42.5\%$, $H = 1.899$ bits) and almost never rely on \emph{Wednesbury} policy deference ($2.5\%$). Indian speech and privacy cases are the most doctrinally settled of all, clustering around structured proportionality ($71.4\%$, $H = 1.174$ bits). This exact ordering ($\text{India SER} > \text{South Africa CC} > \text{India Speech/Privacy}$) holds under every individual model as well (Table~\ref{tab:robustness}).
+
+\begin{table}[htbp]
+\centering
+\caption{Three-Model Consensus Review Standard Dispersion (Shannon Entropy, $N = 229$)}
+\label{tab:entropy}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Review Standard (Consensus)} & \textbf{India SER} & \textbf{South Africa CC} & \textbf{India Speech/Privacy} \\
+ & ($n=140$) & ($n=40$) & ($n=49$) \\
+\midrule
+\texttt{none\_stated} & 42 (30.0\%) & 12 (30.0\%) & 11 (22.4\%) \\
+\texttt{dialogic\_reasonableness} & 31 (22.1\%) & 17 (42.5\%) & 1 (2.0\%) \\
+\texttt{structured\_proportionality} & 25 (17.9\%) & 7 (17.5\%) & 35 (71.4\%) \\
+\texttt{manifest\_arbitrariness} & 19 (13.6\%) & 0 (0.0\%) & 1 (2.0\%) \\
+\texttt{policy\_deference\_wednesbury} & 12 (8.6\%) & 1 (2.5\%) & 0 (0.0\%) \\
+\texttt{rational\_nexus} & 11 (7.9\%) & 3 (7.5\%) & 1 (2.0\%) \\
+\midrule
+\textbf{Shannon Entropy ($H$)} & \textbf{2.430 bits} & \textbf{1.899 bits} & \textbf{1.174 bits} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cross-Model Robustness: What Survives and What Doesn't (H2 and H3)}
+A fair objection to any empirical legal study is that a finding might simply reflect how one reader happened to classify borderline cases. To check against that risk, Table~\ref{tab:robustness} runs every main comparison four times---once under each of the three models on its own, and once under their combined majority vote---using standard statistical tests ($\chi^2$ and $p$-values, where $p < 0.05$ indicates a gap unlikely to arise by chance, alongside odds ratios measuring how sharply the odds of a government win shift). Three substantive findings hold under the three-model consensus, while one proves sensitive to how broadly a reader defines budgetary deference:
+
+\begin{enumerate}
+    \item \textbf{Four-Fold Zero-Evidence Gap (Robust in Consensus):} Under the three-model consensus, Indian SER benches accept bare State assertions without demanding factual proof in $20.0\%$ ($28/140$) of cases, compared to $5.0\%$ ($2/40$) in South Africa ($\chi^2 = 5.04, p = 0.0248$). Every individual model points in the same direction (DeepSeek $19.3\%$ vs.\ $2.5\%$; MiniMax M4 $22.1\%$ vs.\ $10.0\%$; Qwen4 $28.6\%$ vs.\ $20.0\%$).
+    \item \textbf{Objective Citation Divergence (Robust in Consensus):} To avoid any circularity in how standards are labeled, we also checked directly whether the raw judgment text cites landmark precedent. Under the consensus, Indian SER judgments citing \emph{Puttaswamy} or \emph{Modern Dental} ($n=20$) closely scrutinize State evidence in just \textbf{5.0\%} ($1/20$) of cases, compared to \textbf{34.8\%} ($8/23$) when South African judgments cite \emph{Grootboom} or \emph{TAC} ($\chi^2 = 5.73, p = 0.0166$). One nuance stands out: MiniMax M4 individually scored \emph{Puttaswamy}-citing Indian SER cases more generously on strict scrutiny ($50.0\%$), whereas DeepSeek ($5.0\%$) and Qwen4 ($0.0\%$) found almost no strict scrutiny, yielding the $5.0\%$ median consensus.
+    \item \textbf{Threshold Right-Reframing Is the Strongest Pro-State Lever (Robust Across All Models):} Across all 189 relevant Indian judgments, when a court narrows the dispute at the threshold by holding that no fundamental right is engaged at all, the government wins \textbf{85.0\%} of the time ($17/20$) under the consensus, compared to $22.2\%$ ($37/167$) when the court recognizes a core right---nearly twenty times higher odds of a State victory ($\chi^2 = 34.35, p = 4.61 \times 10^{-9}, \text{OR} = 19.9$). This pattern holds strongly ($p < 10^{-6}$) under every single model individually (DeepSeek $88.2\%$, $\text{OR}=24.0$; MiniMax M4 $72.2\%$, $\text{OR}=11.4$; Qwen4 $92.6\%$, $\text{OR}=50.0$).
+    \item \textbf{Budgetary Deference Proves Threshold-Sensitive:} Under DeepSeek alone, cases flagged for budgetary or policy deference showed a sharp India--South Africa split ($56.0\%$ vs.\ $6.7\%$ State wins, $p = 0.0018$). Under MiniMax M4 ($99$ Indian cases flagged) and Qwen4 ($85$ flagged), the broader threshold washes out that split ($p = 0.712$ and $p = 0.840$), leaving a directional but statistically non-significant consensus gap ($30.1\%$ vs.\ $19.2\%$, $p = 0.278$).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-Model Robustness Check Across All 229 Judgments}
+\label{tab:robustness}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Empirical Test} & \textbf{DeepSeek} & \textbf{MiniMax M4} & \textbf{Qwen4-35B} & \textbf{3-Model Consensus} \\
+\midrule
+Entropy (IN SER / SA / IN Ctrl) & 2.10 / 1.62 / 1.10 & 2.43 / 1.86 / 1.34 & 2.26 / 1.72 / 1.10 & \textbf{2.43 / 1.90 / 1.17} \\
+\midrule
+\texttt{evid=0}: India SER vs.\ SA CC & 19.3\% vs.\ 2.5\% & 22.1\% vs.\ 10.0\% & 28.6\% vs.\ 20.0\% & \textbf{20.0\% vs.\ 5.0\%} \\
+ & ($p=0.0098$) & ($p=0.087$) & ($p=0.280$) & \textbf{($p=0.0248$)} \\
+\midrule
+Citation \texttt{evid=2}: \emph{Puttaswamy} & 5.0\% vs.\ 52.2\% & 50.0\% vs.\ 47.8\% & 0.0\% vs.\ 13.0\% & \textbf{5.0\% vs.\ 34.8\%} \\
+vs.\ \emph{Grootboom/TAC} & ($p=7.8\times 10^{-4}$) & ($p=0.887$) & ($p=0.094$) & \textbf{($p=0.0166$)} \\
+\midrule
+Right Reframing \texttt{state\_win}: & 88.2\% vs.\ 23.8\% & 72.2\% vs.\ 18.6\% & 92.6\% vs.\ 20.0\% & \textbf{85.0\% vs.\ 22.2\%} \\
+No-Right vs.\ Core Right & ($p=2.9\times 10^{-8}$) & ($p=4.5\times 10^{-7}$) & ($p=3.5\times 10^{-14}$) & \textbf{($p=4.6\times 10^{-9}$)} \\
+\midrule
+\texttt{bud=True} \texttt{state\_win}: & 56.0\% vs.\ 6.7\% & 20.2\% vs.\ 23.3\% & 30.6\% vs.\ 28.6\% & \textbf{30.1\% vs.\ 19.2\%} \\
+India SER vs.\ SA CC & ($p=0.0018$) & ($p=0.712$) & ($p=0.840$) & \textbf{($p=0.278$, n.s.)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Before and After \emph{Puttaswamy}, and Supreme Court vs.\ High Courts (H4)}
+Table~\ref{tab:temporal} breaks down India's SER corpus ($n=140$) under the three-model consensus by period and court level. Comparing pre-\emph{Puttaswamy} ($<2017\text{-}08\text{-}24$, $n=24$) against post-\emph{Puttaswamy} ($\ge 2017\text{-}08\text{-}24$, $n=116$) rulings shows virtually flat zero-evidence deference ($20.8\% \to 19.8\%$) and slightly higher State wins ($20.8\% \to 25.0\%$) after 2017. Comparing court levels over 2005--2026 shows that High Courts ($n=114$) apply strict scrutiny more often than the Supreme Court ($30.7\%$ vs.\ $19.2\%$), yet also record higher rates of zero-evidence deference ($21.9\%$ vs.\ $11.5\%$) and State wins ($25.4\%$ vs.\ $19.2\%$), reflecting sharper polarization between proactive benches and dismissive eviction benches. High Court dialogic review during COVID-19\footnote{Shreeram, ``Coronavirus and the Constitution -- XXV'' (2020), n.~1.} therefore looks like a crisis-specific episode rather than a uniform institutional advantage.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-Model Consensus: Temporal (\emph{Puttaswamy}) and Court-Level Breakdown (India SER, $n=140$)}
+\label{tab:temporal}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Subgroup (Consensus)} & \textbf{$n$} & \textbf{\texttt{evid=0}} & \textbf{\texttt{evid=2}} & \textbf{\texttt{state\_win}} \\
+\midrule
+Pre-\emph{Puttaswamy} ($<2017\text{-}08$) & 24 & 20.8\% & 25.0\% & 20.8\% \\
+Post-\emph{Puttaswamy} ($\ge 2017\text{-}08$) & 116 & 19.8\% & 29.3\% & 25.0\% \\
+\midrule
+Supreme Court of India (SER) & 26 & 11.5\% & 19.2\% & 19.2\% \\
+High Courts (SER) & 114 & 21.9\% & 30.7\% & 25.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How the Mechanisms Look in the Opinions}
+
+Reading the opinions alongside the numbers illustrates how right-reframing and evidentiary demands shape outcomes.
+
+\subsection{India: Right-Reframing and Bench-Dependent Scrutiny}
+When Indian benches defer in SER and funding disputes, the decisive move is often framing the claim outside any fundamental right. In \emph{Confederation of Ex-Servicemen Associations v.\ Union of India},\footnote{\emph{Confederation of Ex-Servicemen Associations v.\ Union of India}, (2006) 8 SCC 399 (Supreme Court of India, decided 22 August 2006).} the Supreme Court held that ``in the light of financial constraints and limited means available, if a policy decision is taken\ldots it cannot be said that such action would violate fundamental rights.'' Nearly twenty years later, the Karnataka High Court in \emph{Dr.\ K.\ Raviprakash v.\ Union of India}\footnote{\emph{Dr.\ K.\ Raviprakash v.\ Union of India}, Karnataka High Court, decided 25 January 2025 (Indian Kanoon doc.\ ID 42136865).} upheld statutory limits as ``based on the financial means of the State'' without requiring empirical proof. In \emph{Noel Harper}\footnote{\emph{Noel Harper v.\ Union of India}, n.~9.} and \emph{Suresh Kumar Koushal},\footnote{\emph{Suresh Kumar Koushal v.\ Naz Foundation}, (2014) 1 SCC 1 (Supreme Court of India, decided 11 December 2013).} narrowing the right at the threshold foreclosed factual review before proportionality could operate.
+
+Indian benches do demand proof when they choose to engage the record. In \emph{Occupational Health \& Safety Association},\footnote{\emph{Occupational Health and Safety Association v.\ Union of India}, (2014) 3 SCC 547 (Supreme Court of India, decided 31 January 2014).} \emph{Ajay Maken v.\ Union of India}\footnote{\emph{Ajay Maken v.\ Union of India}, 2019 SCC OnLine Del 7618 (Delhi High Court, decided 18 March 2019).} (treating housing as ``a bundle of rights not limited to a bare shelter''), and \emph{Manoj M.\ v.\ State of Kerala}\footnote{\emph{Manoj M.\ v.\ State of Kerala}, Kerala High Court, decided 10 August 2010 (Indian Kanoon doc.\ ID 93185337).} (rejecting the State's attempt to link hospital medicine shortages to budget allocations), courts pressed officials for concrete justification. Without a binding doctrinal rule requiring that step, however, factual review remains dependent on the bench.
+
+\subsection{South Africa: Reasonableness as an Evidentiary Floor}
+South African reasonableness review builds factual verification into the standard itself. In \emph{Grootboom}\footnote{\emph{Government of the Republic of South Africa v.\ Grootboom}, [2000] ZACC 19; 2001 (1) SA 46 (CC) (Constitutional Court of South Africa).} and \emph{Treatment Action Campaign (No 2)},\footnote{\emph{Minister of Health v.\ Treatment Action Campaign (No 2)}, [2002] ZACC 15; 2002 (5) SA 721 (CC) (Constitutional Court of South Africa).} the Constitutional Court respected budget limits while testing whether State programmes reached vulnerable groups. In \emph{Occupiers of 51 Olivia Road},\footnote{\emph{Occupiers of 51 Olivia Road, Berea Township v.\ City of Johannesburg}, [2008] ZACC 1; 2008 (3) SA 208 (CC) (Constitutional Court of South Africa).} the Court scrutinized municipal action directly: ``there is little evidence to demonstrate what the City has actually done\ldots Writing a letter or two is not enough. Plans are one thing, execution is another.'' Even where the government won on policy design, as in \emph{Mazibuko}\footnote{\emph{Mazibuko v.\ City of Johannesburg}, [2009] ZACC 28; 2010 (4) SA 1 (CC) (Constitutional Court of South Africa).} or \emph{Joe Slovo},\footnote{\emph{Residents of Joe Slovo Community, Western Cape v.\ Thubelisha Homes}, [2009] ZACC 16; 2010 (3) SA 454 (CC) (Constitutional Court of South Africa).} the Court required detailed affidavits and ongoing reports rather than allowing ``policy'' to cut off review.
+
+\section{Limitations and Conclusion}
+
+Three caveats frame our conclusions. First, South Africa's Constitution expressly codifies socio-economic rights and progressive realization ``within available resources'' (Sections~26--27), whereas India derives SERs from Article~21 and DPSPs; our India-internal comparisons (SER against speech/privacy, pre- against post-\emph{Puttaswamy}, and right-reframing) help isolate doctrinal mechanics from constitutional text. Second, our Indian FCRA and welfare sub-sample ($n=6$) is small and should be expanded alongside a third Global South comparator such as Kenya. Third, while coding all 229 cases with three independent model families removes single-model idiosyncrasy and exposes threshold-sensitive variables like \texttt{budgetary\_policy\_deference}, human auditing of a stratified subsample remains an important next step before formal journal submission.
+
+Even with those caveats, the ensemble evidence is straightforward. Judicial deference in Indian socio-economic rights litigation is not cured simply by citing a structured balancing test like proportionality. What separates South Africa's reasonableness practice from India's SER docket is a lower floor on evidentiary credulity ($5.0\%$ vs.\ $20.0\%$ zero-evidence deference) and far rarer threshold right-reframing. Moving Indian constitutional law toward a culture of justification\footnote{Mureinik, ``A Bridge to Where?'' (1994), n.~4; see also Anuj Bhuwania, \emph{Courting the People: Public Interest Litigation in Post-Emergency India} (Cambridge: Cambridge University Press, 2017); David Bilchitz, \emph{Poverty and Fundamental Rights: The Justification and Enforcement of Socio-Economic Rights} (Oxford: Oxford University Press, 2007).} requires closing the right-reframing exit and treating executive assertions as facts that must be proved on the record.
+
+\appendix
+\section{Replication Archive}
+All judgment metadata, per-model coded files, methodology notes, and reproduction scripts are publicly available at \url{https://github.com/Stealthinator16/ser-deference-india-south-africa}:
+\begin{itemize}
+    \item \texttt{data/cases\_consensus\_229.csv} and \texttt{cases\_consensus\_229.jsonl}: All 229 relevant judgments with side-by-side DeepSeek, MiniMax M4, Qwen4, and consensus codings, deterministic citation flags, and verbatim supporting quotes.
+    \item \texttt{METHODOLOGY.md}: Data sources, deduplication, excerpting, and three-model consensus rules.
+    \item \texttt{scripts/reproduce\_tables.py}: Standalone Python script that recomputes Tables~1--4 directly from the released dataset.
+\end{itemize}
+
+\end{document}
