@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
 Standalone reproduction script for:
-"Standards, Evidence, and Right-Reframing: A Three-Model Empirical Study of
-Socio-Economic Deference in India and South Africa (2000-2026)"
+"Judicial Deference in Socio-Economic Rights in India and South Africa"
 
+Uses two-sided Fisher's Exact Tests, normalized Shannon entropy (H / log2 K),
+and includes both All-India SER and Apex-to-Apex (SC of India vs SA CC) checks.
 Zero external dependencies (Python 3.9+ standard library only).
-Run from the repository root:
-    python3 scripts/reproduce_tables.py
 """
 import json
 import math
@@ -46,14 +45,20 @@ def entropy(vals):
     return -sum((v / n) * math.log2(v / n) for v in c.values()) if n else 0.0
 
 
-def chi2_2x2(a, b, c, d):
-    n = a + b + c + d
-    if n == 0 or (a + b) == 0 or (c + d) == 0 or (a + c) == 0 or (b + d) == 0:
-        return 0.0, 1.0, 0.0
-    chi2 = n * (a * d - b * c) ** 2 / ((a + b) * (c + d) * (a + c) * (b + d))
-    p = math.erfc(math.sqrt(chi2 / 2.0))
+def fisher_exact_2x2(a, b, c, d):
+    r1, r2 = a + b, c + d
+    c1, c2 = a + c, b + d
+    n = r1 + r2
+    if n == 0 or r1 == 0 or r2 == 0 or c1 == 0 or c2 == 0:
+        return 1.0, 0.0
+    def hypergeom(x):
+        return (math.comb(r1, x) * math.comb(r2, c1 - x)) / math.comb(n, c1)
+    p_obs = hypergeom(a)
+    lo = max(0, c1 - r2)
+    hi = min(r1, c1)
+    p_two = min(1.0, sum(hypergeom(x) for x in range(lo, hi + 1) if hypergeom(x) <= p_obs + 1e-12))
     or_v = (a * d) / (b * c) if (b * c) else float("inf")
-    return chi2, p, or_v
+    return p_two, or_v
 
 
 def main():
@@ -81,49 +86,55 @@ def main():
     print(f"  {'evidentiary_demand_zero':27s} | DS-MM {p_dm*100:5.1f}% (k={k_dm:.3f}) | MM-QW {p_mq*100:5.1f}% (k={k_mq:.3f}) | DS-QW {p_dq*100:5.1f}% (k={k_dq:.3f}) | Fleiss={fk:.3f}")
 
     ser = [r for r in rows if r["true_category"] in SER_CATS]
+    sc_ser = [r for r in ser if r["court_level"] == "SC"]
     ctrl = [r for r in rows if r["true_category"] == "control_speech_privacy"]
     sa = [r for r in rows if r["true_category"] == "SA_SER"]
     in_rel = ser + ctrl
 
-    print("\n=== TABLE 2: Consensus Review-Standard Dispersion (Shannon Entropy) ===")
-    for name, grp in [("India SER", ser), ("South Africa CC", sa), ("India Speech/Privacy", ctrl)]:
+    print("\n=== TABLE 2: Consensus Review-Standard Dispersion (Raw & Normalized Entropy) ===")
+    for name, grp, k_max in [("India SER", ser, 6), ("South Africa CC", sa, 5), ("India Speech/Privacy", ctrl, 6)]:
         h = entropy([r["cons_review_standard"] for r in grp])
-        print(f"  {name:22s} (n={len(grp):3d}): H={h:.3f} bits | {dict(Counter(r['cons_review_standard'] for r in grp))}")
+        h_norm = h / math.log2(k_max)
+        print(f"  {name:22s} (n={len(grp):3d}, K={k_max}): H={h:.3f} bits | H_norm={h_norm:.3f} | {dict(Counter(r['cons_review_standard'] for r in grp))}")
 
-    print("\n=== TABLE 3: Cross-Model Robustness Check ===")
+    print("\n=== TABLE 3: Cross-Model Robustness Check (Two-Sided Fisher's Exact Tests) ===")
     for label, pfx in [("DeepSeek", "ds"), ("MiniMax M4", "mm"), ("Qwen4-35B", "qw"), ("3-Model Consensus", "cons")]:
-        h_s = entropy([r[f"{pfx}_review_standard"] for r in ser])
-        h_a = entropy([r[f"{pfx}_review_standard"] for r in sa])
-        h_c = entropy([r[f"{pfx}_review_standard"] for r in ctrl])
+        h_s = entropy([r[f"{pfx}_review_standard"] for r in ser]) / math.log2(6)
+        h_a = entropy([r[f"{pfx}_review_standard"] for r in sa]) / math.log2(5)
+        h_c = entropy([r[f"{pfx}_review_standard"] for r in ctrl]) / math.log2(6)
 
         in_e0 = sum(r[f"{pfx}_evidentiary_demand"] == 0 for r in ser)
         sa_e0 = sum(r[f"{pfx}_evidentiary_demand"] == 0 for r in sa)
-        c1, p1, _ = chi2_2x2(in_e0, len(ser) - in_e0, sa_e0, len(sa) - sa_e0)
+        p1, _ = fisher_exact_2x2(in_e0, len(ser) - in_e0, sa_e0, len(sa) - sa_e0)
+
+        sc_e0 = sum(r[f"{pfx}_evidentiary_demand"] == 0 for r in sc_ser)
+        p1_apex, _ = fisher_exact_2x2(sc_e0, len(sc_ser) - sc_e0, sa_e0, len(sa) - sa_e0)
 
         in_put = [r for r in ser if r["cites_puttaswamy_or_modern_dental"]]
         sa_gro = [r for r in sa if r["cites_grootboom_or_tac"]]
         p_e2 = sum(r[f"{pfx}_evidentiary_demand"] == 2 for r in in_put)
         g_e2 = sum(r[f"{pfx}_evidentiary_demand"] == 2 for r in sa_gro)
-        c2, p2, _ = chi2_2x2(p_e2, len(in_put) - p_e2, g_e2, len(sa_gro) - g_e2)
+        p2, _ = fisher_exact_2x2(p_e2, len(in_put) - p_e2, g_e2, len(sa_gro) - g_e2)
 
         rf_no = [r for r in in_rel if r[f"{pfx}_right_framing"] == "reframed_as_no_right"]
         rf_co = [r for r in in_rel if r[f"{pfx}_right_framing"] == "core_right_recognized"]
         rf_no_sw = sum(r[f"{pfx}_disposition"] == "state_win" for r in rf_no)
         rf_co_sw = sum(r[f"{pfx}_disposition"] == "state_win" for r in rf_co)
-        c3, p3, or3 = chi2_2x2(rf_no_sw, len(rf_no) - rf_no_sw, rf_co_sw, len(rf_co) - rf_co_sw)
+        p3, or3 = fisher_exact_2x2(rf_no_sw, len(rf_no) - rf_no_sw, rf_co_sw, len(rf_co) - rf_co_sw)
 
         in_bt = [r for r in ser if r[f"{pfx}_budgetary_policy_deference"]]
         sa_bt = [r for r in sa if r[f"{pfx}_budgetary_policy_deference"]]
         in_bsw = sum(r[f"{pfx}_disposition"] == "state_win" for r in in_bt)
         sa_bsw = sum(r[f"{pfx}_disposition"] == "state_win" for r in sa_bt)
-        c4, p4, _ = chi2_2x2(in_bsw, len(in_bt) - in_bsw, sa_bsw, len(sa_bt) - sa_bsw)
+        p4, _ = fisher_exact_2x2(in_bsw, len(in_bt) - in_bsw, sa_bsw, len(sa_bt) - sa_bsw)
 
         print(f"  [{label}]")
-        print(f"    Entropy (IN SER / SA / IN Ctrl): {h_s:.3f} / {h_a:.3f} / {h_c:.3f}")
-        print(f"    evid=0 (IN SER vs SA): {in_e0}/{len(ser)} ({100*in_e0/len(ser):.1f}%) vs {sa_e0}/{len(sa)} ({100*sa_e0/len(sa):.1f}%) | chi2={c1:.2f} p={p1:.4f}")
-        print(f"    Citation evid=2 (Puttaswamy vs Grootboom): {p_e2}/{len(in_put)} ({100*p_e2/len(in_put):.1f}%) vs {g_e2}/{len(sa_gro)} ({100*g_e2/len(sa_gro):.1f}%) | chi2={c2:.2f} p={p2:.4f}")
-        print(f"    Right Reframing state_win: {rf_no_sw}/{len(rf_no)} ({100*rf_no_sw/len(rf_no):.1f}%) vs {rf_co_sw}/{len(rf_co)} ({100*rf_co_sw/len(rf_co):.1f}%) | chi2={c3:.2f} p={p3:.2e} OR={or3:.1f}")
-        print(f"    bud=True state_win (IN vs SA): {in_bsw}/{len(in_bt)} ({100*in_bsw/len(in_bt):.1f}%) vs {sa_bsw}/{len(sa_bt)} ({100*sa_bsw/len(sa_bt):.1f}%) | chi2={c4:.2f} p={p4:.4f}")
+        print(f"    Norm Entropy (IN SER / SA / IN Ctrl): {h_s:.3f} / {h_a:.3f} / {h_c:.3f}")
+        print(f"    evid=0 (All IN SER vs SA): {in_e0}/{len(ser)} ({100*in_e0/len(ser):.1f}%) vs {sa_e0}/{len(sa)} ({100*sa_e0/len(sa):.1f}%) | Fisher p={p1:.4f}")
+        print(f"    evid=0 (Apex SC IN vs SA): {sc_e0}/{len(sc_ser)} ({100*sc_e0/len(sc_ser):.1f}%) vs {sa_e0}/{len(sa)} ({100*sa_e0/len(sa):.1f}%) | Fisher p={p1_apex:.4f}")
+        print(f"    Citation evid=2 (Puttaswamy vs Grootboom): {p_e2}/{len(in_put)} ({100*p_e2/len(in_put):.1f}%) vs {g_e2}/{len(sa_gro)} ({100*g_e2/len(sa_gro):.1f}%) | Fisher p={p2:.4f}")
+        print(f"    Right Reframing state_win: {rf_no_sw}/{len(rf_no)} ({100*rf_no_sw/len(rf_no):.1f}%) vs {rf_co_sw}/{len(rf_co)} ({100*rf_co_sw/len(rf_co):.1f}%) | Fisher p={p3:.2e} OR={or3:.1f}")
+        print(f"    bud=True state_win (IN vs SA): {in_bsw}/{len(in_bt)} ({100*in_bsw/len(in_bt):.1f}%) vs {sa_bsw}/{len(sa_bt)} ({100*sa_bsw/len(sa_bt):.1f}%) | Fisher p={p4:.4f}")
 
     print("\n=== TABLE 4: Consensus Pre/Post Puttaswamy & SC vs HC (India SER, n=140) ===")
     for name, sub in [
